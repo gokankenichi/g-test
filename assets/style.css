@@ -1,0 +1,214 @@
+.flip-book {
+    /* box-shadow:0 0 20px 0 rgba(0,0,0,0.5); */
+    margin:0 auto;
+    display:none;
+    z-index:100
+}
+.html-book {
+    background-size:cover
+}
+
+.page .page-content {
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:stretch
+}
+
+/* .page.page-cover {
+    background-color:#e3d0b5;
+    color:#785e3a;
+    border:solid 1px #998466
+} */
+.page.page-cover h2 {
+    text-align:center;
+    padding-top:50%;
+    font-size:210%
+}
+/* .page.page-cover.page-cover-top {
+    box-shadow:inset 0px 0 30px 0px rgba(36,10,3,0.5),-2px 0 5px 2px rgba(0,0,0,0.4)
+}
+.page.page-cover.page-cover-bottom {
+    box-shadow:inset 0px 0 30px 0px rgba(36,10,3,0.5),10px 0 8px 0px rgba(0,0,0,0.4)
+} */
+
+
+.btn:focus{
+    box-shadow: none;
+}
+html,
+body{
+    height: 100%;
+}
+.elem-bg{
+    width: 100%;
+    height: 100%;
+    background: url(../assets/images/cover_pc.jpg) no-repeat 50% 50%;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    padding-top: calc(min(100px,9vw) + 40px);
+}
+
+/* .wrap-btn{
+    position: absolute;
+    bottom: min(100px,9vw);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+} */
+
+
+
+.part-txt{
+    width: min(500px,45.9vw);
+    margin-top: min(40px,3.7vw);
+}
+.wrap-btn{
+    display: flex;
+    justify-content: center;
+    margin-top: min(50px,4.6vw);
+}
+.btn-sm +.btn-sm{
+    margin-left: 80px;
+}
+.btn-sm{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0;
+
+    width: 63px;
+    height: 40px;
+    background-color: #FFF;
+    font-size: 0;
+}
+.btn-sm:before{
+    content: "";
+    display: block;
+    width: 21px;
+    height: 25px;
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+    background-color: #000;
+
+    -webkit-transition: margin 0.5s cubic-bezier(.5,0,0,1);
+	transition: margin 0.5s cubic-bezier(.5,0,0,1);
+}
+.btn-sm.btn-next:before{
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+
+
+.page .thumb{
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+}
+
+
+.page:before{
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.page:after{
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: url(../assets/images/shd02.png);
+    background-size: 100% 100%;
+    /* background-color: hwb(255 255% 255% / 0.9); */
+}
+
+@media screen and (max-width:750px){
+    .elem-bg{
+        background-image: url(../assets/images/cover_sp.jpg);
+        padding: 0 5vw;
+    }
+    .page:after{
+        background-image: url(../assets/images/shd02.png);
+    }
+    .part-txt{
+        width: 80vw;
+    }
+}
+
+@media screen and (min-width:751px){
+    .btn-prev:hover:before{
+        margin-right: 15px;
+    }
+    .btn-next:hover:before{
+        margin-left: 15px;
+    }
+    .page:nth-child(odd):after{
+        background-image: url(../assets/images/shd01.png);
+    }
+}
+
+
+
+
+
+
+
+.btn-play{
+    position: absolute;
+    z-index: 2;
+    cursor: pointer;
+    width: min(3.5vw,45px);
+    height: min(3.5vw,45px);
+    background: url(../assets/images/ico_w.svg) no-repeat 50%;
+    background-size: 100%;
+    right: min(2.3vw,30px);
+    /* right: calc(50% - (min(1.75vw,22.5px))); */
+    bottom: min(2.3vw,30px);
+}
+.play .btn-play{
+    background-image: url(../assets/images/ico_w_stop.svg)
+}
+.box-cbox1 .btn-close{
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    width: min(3.9vw,50px);
+    height: min(3.9vw,50px);
+    background: url(../assets/images/btn-close.svg) no-repeat 50%;
+    background-size: min(2.3vw,30px);
+}
+
+
+@media screen and (max-width:750px){
+    
+    .btn-play{
+        width: 10vw;
+        height: 10vw;
+        right: 3vw;
+    }
+    
+}
